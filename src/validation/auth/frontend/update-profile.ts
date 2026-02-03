@@ -1,16 +1,26 @@
 import { z } from "zod";
 
+/** Translation function type */
+type TranslateFn = (key: string) => string;
+
 /**
- * Update profile - Frontend schema
- * Form validation with user-friendly messages
+ * Create update profile schema with translated messages
+ * @param t - Translation function from useTranslation hook
  */
-export const updateProfileSchema = z.object({
-    name: z
-        .string()
-        .min(2, "Name must be at least 2 characters")
-        .max(100, "Name must be at most 100 characters")
-        .optional(),
-    image: z.string().url("Invalid image URL").optional().nullable(),
-});
+export function createUpdateProfileSchema(t: TranslateFn) {
+    return z.object({
+        name: z
+            .string()
+            .min(2, t("validation.name.min"))
+            .max(100, t("validation.name.max"))
+            .optional(),
+        image: z.string().url(t("validation.image.invalid")).optional().nullable(),
+    });
+}
+
+/**
+ * Update profile schema (for type inference)
+ */
+export const updateProfileSchema = createUpdateProfileSchema((key) => key);
 
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;

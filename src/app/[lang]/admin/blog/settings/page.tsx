@@ -80,7 +80,7 @@ export default function AdminBlogSettingsPage() {
             setTimeout(() => setSaveSuccess(false), 3000);
         } catch (error) {
             console.error("Failed to save settings:", error);
-            alert("Nie udało się zapisać ustawień");
+            alert(t("adminBlogSettings.saveFailed"));
         } finally {
             setIsProcessing(false);
         }
@@ -100,8 +100,8 @@ export default function AdminBlogSettingsPage() {
                 </Link>
                 <Settings className="h-8 w-8 text-primary shrink-0" />
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold">Ustawienia bloga</h1>
-                    <p className="text-sm text-muted-foreground">Konfiguruj wyświetlanie bloga</p>
+                    <h1 className="text-xl sm:text-2xl font-bold">{t("adminBlogSettings.title")}</h1>
+                    <p className="text-sm text-muted-foreground">{t("adminBlogSettings.description")}</p>
                 </div>
             </div>
 
@@ -112,7 +112,7 @@ export default function AdminBlogSettingsPage() {
             ) : (
                 <Card>
                     <CardHeader>
-                        <CardTitle>Ogólne ustawienia</CardTitle>
+                        <CardTitle>{t("adminBlogSettings.general")}</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-6">
                         <div className="flex items-center space-x-2">
@@ -122,15 +122,15 @@ export default function AdminBlogSettingsPage() {
                                 onCheckedChange={(checked) => setBlogEnabled(checked === true)}
                             />
                             <Label htmlFor="blogEnabled" className="cursor-pointer">
-                                Włącz blog
+                                {t("adminBlogSettings.enableBlog")}
                             </Label>
                         </div>
                         <p className="text-sm text-muted-foreground -mt-4 ml-6">
-                            Gdy wyłączone, blog nie będzie dostępny dla użytkowników
+                            {t("adminBlogSettings.enableBlogHint")}
                         </p>
 
                         <div className="space-y-2">
-                            <Label htmlFor="postsPerPage">Liczba wpisów na stronę</Label>
+                            <Label htmlFor="postsPerPage">{t("adminBlogSettings.postsPerPage")}</Label>
                             <Input
                                 id="postsPerPage"
                                 type="number"
@@ -141,7 +141,7 @@ export default function AdminBlogSettingsPage() {
                                 className="max-w-[120px]"
                             />
                             <p className="text-sm text-muted-foreground">
-                                Domyślnie: 12 wpisów
+                                {t("adminBlogSettings.postsPerPageHint")}
                             </p>
                         </div>
 
@@ -152,21 +152,21 @@ export default function AdminBlogSettingsPage() {
                                 onCheckedChange={(checked) => setShowFeatured(checked === true)}
                             />
                             <Label htmlFor="showFeatured" className="cursor-pointer">
-                                Wyświetlaj wyróżnione wpisy
+                                {t("adminBlogSettings.showFeatured")}
                             </Label>
                         </div>
                         <p className="text-sm text-muted-foreground -mt-4 ml-6">
-                            Wyróżnione wpisy będą pokazywane na górze listy
+                            {t("adminBlogSettings.showFeaturedHint")}
                         </p>
 
                         <div className="flex items-center gap-3 pt-4">
                             <Button onClick={handleSaveSettings} disabled={isProcessing}>
                                 {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                                Zapisz ustawienia
+                                {t("adminBlogSettings.saveSettings")}
                             </Button>
                             {saveSuccess && (
                                 <span className="text-sm text-green-600">
-                                    ✓ Zapisano pomyślnie
+                                    ✓ {t("adminBlogSettings.saveSuccess")}
                                 </span>
                             )}
                         </div>

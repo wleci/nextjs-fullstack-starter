@@ -9,6 +9,7 @@ import { Settings, CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import { getAllFeatures, toggleFeature } from "@/lib/features/actions";
 import { FEATURE_KEYS } from "@/lib/features/constants";
 import type { FeatureFlag } from "@/lib/features/schema";
+import { useTranslation } from "@/lib/i18n";
 
 const FEATURE_DESCRIPTIONS: Record<string, { title: string; description: string }> = {
     [FEATURE_KEYS.REGISTRATION]: {
@@ -30,6 +31,7 @@ export default function FeaturesPage() {
     const [loading, setLoading] = useState(true);
     const [updating, setUpdating] = useState<string | null>(null);
     const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+    const { t } = useTranslation();
 
     const loadFeatures = async () => {
         try {
@@ -39,7 +41,7 @@ export default function FeaturesPage() {
         } catch (error) {
             setMessage({
                 type: "error",
-                text: "Nie udało się załadować funkcji",
+                text: t("adminFeatures.error.loadFailed"),
             });
         } finally {
             setLoading(false);
@@ -72,7 +74,7 @@ export default function FeaturesPage() {
         } catch (error) {
             setMessage({
                 type: "error",
-                text: "Nie udało się zaktualizować funkcji",
+                text: t("adminFeatures.error.updateFailed"),
             });
         } finally {
             setUpdating(null);
@@ -82,9 +84,9 @@ export default function FeaturesPage() {
     return (
         <div className="container mx-auto p-6 max-w-4xl">
             <div className="mb-8">
-                <h1 className="text-3xl font-bold mb-2">Zarządzanie funkcjami</h1>
+                <h1 className="text-3xl font-bold mb-2">{t("adminFeatures.title")}</h1>
                 <p className="text-muted-foreground">
-                    Włączaj lub wyłączaj funkcje systemu w czasie rzeczywistym
+                    {t("adminFeatures.description")}
                 </p>
             </div>
 
@@ -108,10 +110,10 @@ export default function FeaturesPage() {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                         <Settings className="w-5 h-5" />
-                        Dostępne funkcje
+                        {t("adminFeatures.availableFeatures")}
                     </CardTitle>
                     <CardDescription>
-                        Zmiany są natychmiastowe i wpływają na wszystkich użytkowników
+                        {t("adminFeatures.changesImmediate")}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -121,7 +123,7 @@ export default function FeaturesPage() {
                         </div>
                     ) : features.length === 0 ? (
                         <div className="text-center py-8 text-muted-foreground">
-                            Brak dostępnych funkcji
+                            {t("adminFeatures.noFeatures")}
                         </div>
                     ) : (
                         <div className="space-y-6">
@@ -148,7 +150,7 @@ export default function FeaturesPage() {
                                             </p>
                                             {feature.updatedAt && (
                                                 <p className="text-xs text-muted-foreground mt-2">
-                                                    Ostatnia zmiana:{" "}
+                                                    {t("adminFeatures.lastUpdated")}:{" "}
                                                     {new Date(feature.updatedAt).toLocaleString("pl-PL")}
                                                 </p>
                                             )}
@@ -176,21 +178,13 @@ export default function FeaturesPage() {
 
             <Card className="mt-6">
                 <CardHeader>
-                    <CardTitle>Informacje</CardTitle>
+                    <CardTitle>{t("adminFeatures.info.title")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm text-muted-foreground">
-                    <p>
-                        • Zmiany są natychmiastowe i nie wymagają restartu aplikacji
-                    </p>
-                    <p>
-                        • Wyłączenie rejestracji ukryje formularz rejestracji dla nowych użytkowników
-                    </p>
-                    <p>
-                        • Istniejące sesje użytkowników nie są przerywane przy wyłączaniu funkcji
-                    </p>
-                    <p>
-                        • Wszystkie zmiany są logowane z informacją kto i kiedy je wykonał
-                    </p>
+                    <p>• {t("adminFeatures.info.immediate")}</p>
+                    <p>• {t("adminFeatures.info.registration")}</p>
+                    <p>• {t("adminFeatures.info.sessions")}</p>
+                    <p>• {t("adminFeatures.info.logging")}</p>
                 </CardContent>
             </Card>
         </div>

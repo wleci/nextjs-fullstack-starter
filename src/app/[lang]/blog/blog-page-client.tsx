@@ -35,6 +35,7 @@ interface Props {
     translations: {
         title: string;
         description: string;
+        subtitle: string;
         search: string;
         allCategories: string;
         featured: string;
@@ -54,6 +55,8 @@ interface Props {
         newest: string;
         oldest: string;
         clearFilters: string;
+        categories: string;
+        activeFilters: string;
     };
 }
 
@@ -156,10 +159,7 @@ export function BlogPageClient({
                             {t.description}
                         </h1>
                         <p className="text-muted-foreground max-w-2xl mx-auto">
-                            {locale === "pl"
-                                ? "Odkryj najnowsze wpisy, poradniki i inspiracje"
-                                : "Discover the latest posts, tutorials and inspiration"
-                            }
+                            {t.description}
                         </p>
                     </motion.div>
                 </div>
@@ -219,7 +219,7 @@ export function BlogPageClient({
                                     <div className="flex flex-col gap-2">
                                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                                             <Tag className="h-4 w-4" />
-                                            <span>{locale === "pl" ? "Kategorie" : "Categories"}:</span>
+                                            <span>{t.categories}:</span>
                                         </div>
                                         <div className="flex flex-wrap gap-2">
                                             <Button
@@ -254,7 +254,7 @@ export function BlogPageClient({
                                 {hasActiveFilters && (
                                     <div className="flex flex-wrap items-center gap-2 pt-3 border-t">
                                         <span className="text-sm text-muted-foreground">
-                                            {locale === "pl" ? "Aktywne filtry:" : "Active filters:"}
+                                            {t.activeFilters}
                                         </span>
                                         {currentSearch && (
                                             <Badge variant="secondary" className="gap-1">

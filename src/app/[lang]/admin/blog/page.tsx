@@ -219,10 +219,10 @@ export default function AdminBlogPage() {
             fetchData();
         } catch (error) {
             if (error instanceof Error) {
-                if (error.message.includes("Invalid categories")) {
+                if (error.message.includes("blog.error.invalidCategories")) {
                     setImportError(error.message);
                 } else if (error.message.includes("JSON")) {
-                    setImportError("Nieprawidłowy format JSON. Sprawdź składnię.");
+                    setImportError(t("admin.blog.error.invalidJson"));
                 } else {
                     setImportError(error.message || t("admin.blog.importError"));
                 }
@@ -561,12 +561,12 @@ export default function AdminBlogPage() {
                 <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden flex flex-col">
                     <DialogHeader>
                         <DialogTitle>
-                            {editingPostId ? "Edytuj wpis" : t("admin.blog.createPost")}
+                            {editingPostId ? t("admin.blog.editPost") : t("admin.blog.createPost")}
                         </DialogTitle>
                         <DialogDescription>
                             {editingPostId
-                                ? "Edytuj istniejący wpis używając edytora wizualnego lub JSON"
-                                : "Utwórz nowy wpis używając edytora wizualnego lub importuj JSON"
+                                ? t("admin.blog.editPostDescription")
+                                : t("admin.blog.createPostDescription")
                             }
                         </DialogDescription>
                     </DialogHeader>
@@ -792,8 +792,8 @@ export default function AdminBlogPage() {
                             {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             <Upload className="h-4 w-4 mr-2" />
                             {editingPostId
-                                ? (editorMode === "visual" ? "Zaktualizuj wpis" : "Zaktualizuj z JSON")
-                                : (editorMode === "visual" ? "Utwórz wpis" : t("admin.blog.importJson"))
+                                ? (editorMode === "visual" ? t("admin.blog.updatePost") : t("admin.blog.updateFromJson"))
+                                : (editorMode === "visual" ? t("admin.blog.createPost") : t("admin.blog.importJson"))
                             }
                         </Button>
                     </DialogFooter>

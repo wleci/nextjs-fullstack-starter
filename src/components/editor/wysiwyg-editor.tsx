@@ -27,14 +27,42 @@ interface WysiwygEditorProps {
     content: string;
     onChange: (content: string) => void;
     placeholder?: string;
+    translations?: {
+        placeholder?: string;
+        linkTitle: string;
+        linkDescription: string;
+        linkUrl: string;
+        imageTitle: string;
+        imageDescription: string;
+        imageUrl: string;
+        imageAlt: string;
+        imageAltPlaceholder: string;
+        cancel: string;
+        add: string;
+    };
 }
 
-export function WysiwygEditor({ content, onChange, placeholder }: WysiwygEditorProps) {
+export function WysiwygEditor({ content, onChange, placeholder, translations }: WysiwygEditorProps) {
     const [linkDialogOpen, setLinkDialogOpen] = useState(false);
     const [linkUrl, setLinkUrl] = useState("");
     const [imageDialogOpen, setImageDialogOpen] = useState(false);
     const [imageUrl, setImageUrl] = useState("");
     const [imageAlt, setImageAlt] = useState("");
+
+    // Default translations
+    const t = translations ?? {
+        placeholder: "Zacznij pisać...",
+        linkTitle: "Dodaj link",
+        linkDescription: "Wpisz URL linku",
+        linkUrl: "URL",
+        imageTitle: "Dodaj obrazek",
+        imageDescription: "Wpisz URL obrazka",
+        imageUrl: "URL",
+        imageAlt: "Alt text (opcjonalnie)",
+        imageAltPlaceholder: "Opis obrazka",
+        cancel: "Anuluj",
+        add: "Dodaj",
+    };
 
     const editor = useEditor({
         immediatelyRender: false, // Fix SSR hydration mismatch
@@ -43,7 +71,7 @@ export function WysiwygEditor({ content, onChange, placeholder }: WysiwygEditorP
                 codeBlock: false,
             }),
             Placeholder.configure({
-                placeholder: placeholder || "Zacznij pisać...",
+                placeholder: placeholder || t.placeholder,
             }),
             Link.configure({
                 openOnClick: false,
@@ -254,11 +282,11 @@ export function WysiwygEditor({ content, onChange, placeholder }: WysiwygEditorP
             <Dialog open={linkDialogOpen} onOpenChange={setLinkDialogOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Dodaj link</DialogTitle>
-                        <DialogDescription>Wpisz URL linku</DialogDescription>
+                        <DialogTitle>{t.linkTitle}</DialogTitle>
+                        <DialogDescription>{t.linkDescription}</DialogDescription>
                     </DialogHeader>
                     <div className="space-y-2">
-                        <Label htmlFor="link-url">URL</Label>
+                        <Label htmlFor="link-url">{t.linkUrl}</Label>
                         <Input
                             id="link-url"
                             value={linkUrl}
@@ -268,9 +296,9 @@ export function WysiwygEditor({ content, onChange, placeholder }: WysiwygEditorP
                     </div>
                     <DialogFooter>
                         <Button variant="outline" onClick={() => setLinkDialogOpen(false)}>
-                            Anuluj
+                            {t.cancel}
                         </Button>
-                        <Button onClick={handleAddLink}>Dodaj</Button>
+                        <Button onClick={handleAddLink}>{t.add}</Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
@@ -279,12 +307,12 @@ export function WysiwygEditor({ content, onChange, placeholder }: WysiwygEditorP
             <Dialog open={imageDialogOpen} onOpenChange={setImageDialogOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Dodaj obrazek</DialogTitle>
-                        <DialogDescription>Wpisz URL obrazka</DialogDescription>
+                        <DialogTitle>{t.imageTitle}</DialogTitle>
+                        <DialogDescription>{t.imageDescription}</DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="image-url">URL</Label>
+                            <Label htmlFor="image-url">{t.imageUrl}</Label>
                             <Input
                                 id="image-url"
                                 value={imageUrl}
@@ -293,20 +321,20 @@ export function WysiwygEditor({ content, onChange, placeholder }: WysiwygEditorP
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="image-alt">Alt text (opcjonalnie)</Label>
+                            <Label htmlFor="image-alt">{t.imageAlt}</Label>
                             <Input
                                 id="image-alt"
                                 value={imageAlt}
                                 onChange={(e) => setImageAlt(e.target.value)}
-                                placeholder="Opis obrazka"
+                                placeholder={t.imageAltPlaceholder}
                             />
                         </div>
                     </div>
                     <DialogFooter>
                         <Button variant="outline" onClick={() => setImageDialogOpen(false)}>
-                            Anuluj
+                            {t.cancel}
                         </Button>
-                        <Button onClick={handleAddImage}>Dodaj</Button>
+                        <Button onClick={handleAddImage}>{t.add}</Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>

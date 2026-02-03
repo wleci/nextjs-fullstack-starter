@@ -21,7 +21,7 @@ import {
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useSession } from "@/lib/auth/client";
-import { useLocale } from "@/lib/i18n";
+import { useLocale, useTranslation } from "@/lib/i18n";
 import { getAdminCategories, createCategory, updateCategory, deleteCategory } from "@/lib/blog/actions";
 import type { LocalizedCategory } from "@/lib/blog";
 
@@ -29,6 +29,7 @@ export default function CategoriesPage() {
     const { data: session, isPending } = useSession();
     const router = useRouter();
     const { locale } = useLocale();
+    const { t } = useTranslation();
 
     const [categories, setCategories] = useState<LocalizedCategory[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -59,11 +60,11 @@ export default function CategoriesPage() {
             setCategories(data);
         } catch (error) {
             console.error("Failed to fetch categories:", error);
-            setError("Nie udało się pobrać kategorii");
+            setError(t("adminBlogCategories.error.fetchFailed"));
         } finally {
             setIsLoading(false);
         }
-    }, [userRole, locale]);
+    }, [userRole, locale, t]);
 
     useEffect(() => {
         if (!isPending) {
@@ -105,7 +106,7 @@ export default function CategoriesPage() {
 
     const handleSave = async () => {
         if (!categorySlug || !categoryNameEn || !categoryNamePl) {
-            setError("Wypełnij wszystkie pola");
+            setError(t("adminBlogCategories.error.fillAllFields"));
             return;
         }
 
@@ -132,7 +133,7 @@ export default function CategoriesPage() {
             fetchCategories();
         } catch (error) {
             console.error("Failed to save category:", error);
-            setError(error instanceof Error ? error.message : "Nie udało się zapisać kategorii");
+            setError(error instanceof Error ? error.message : t("adminBlogCategories.error.saveFailed"));
         } finally {
             setIsProcessing(false);
         }
@@ -155,7 +156,7 @@ export default function CategoriesPage() {
             fetchCategories();
         } catch (error) {
             console.error("Failed to delete category:", error);
-            setError(error instanceof Error ? error.message : "Nie udało się usunąć kategorii");
+            setError(error instanceof Error ? error.message : t("adminBlogCategories.error.deleteFailed"));
         } finally {
             setIsProcessing(false);
         }
@@ -179,16 +180,16 @@ export default function CategoriesPage() {
                     <div className="flex items-center gap-3">
                         <Tag className="h-8 w-8 text-primary" />
                         <div>
-                            <h1 className="text-2xl font-bold">Kategorie bloga</h1>
+                            <h1 className="text-2xl font-bold">{t("adminBlogCategories.title")}</h1>
                             <p className="text-sm text-muted-foreground">
-                                Zarządzaj kategoriami wpisów
+                                {t("adminBlogCategories.description")}
                             </p>
                         </div>
                     </div>
                 </div>
                 <Button onClick={handleOpenAdd}>
                     <Plus className="h-4 w-4 mr-2" />
-                    Dodaj kategorię
+                    {t("adminBlogCategories.addCategory")}
                 </Button>
             </div>
 
@@ -200,7 +201,7 @@ export default function CategoriesPage() {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Dostępne kategorie ({categories.length})</CardTitle>
+                    <CardTitle>{t("adminBlogCategories.availableCategories")} ({categories.length})</CardTitle>
                 </CardHeader>
                 <CardContent>
                     {isLoading ? (
@@ -210,10 +211,10 @@ export default function CategoriesPage() {
                     ) : categories.length === 0 ? (
                         <div className="space-y-2 text-center py-8">
                             <p className="text-sm text-muted-foreground">
-                                Brak kategorii
+                                {t("adminBlogCategories.noCategories")}
                             </p>
                             <p className="text-xs text-muted-foreground">
-                                Dodaj pierwszą kategorię używając przycisku powyżej
+                                {t("adminBlogCategories.noCategoriesHint")}
                             </p>
                         </div>
                     ) : (
@@ -221,11 +222,11 @@ export default function CategoriesPage() {
                             <Table>
                                 <TableHeader>
                                     <TableRow>
-                                        <TableHead>ID</TableHead>
-                                        <TableHead>Slug</TableHead>
-                                        <TableHead>Tłumaczenia</TableHead>
-                                        <TableHead>Kolor</TableHead>
-                                        <TableHead className="w-[100px]">Akcje</TableHead>
+                                        <TableHead>{t("adminBlogCategories.table.id")}</TableHead>
+                                        <TableHead>{t("adminBlogCategories.table.slug")}</TableHead>
+                                        <TableHead>{t("adminBlogCategories.table.translations")}</TableHead>
+                                        <TableHead>{t("adminBlogCategories.table.color")}</TableHead>
+                                        <TableHead className="w-[100px]">{t("adminBlogCategories.table.actions")}</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -307,45 +308,45 @@ export default function CategoriesPage() {
                 <DialogContent>
                     <DialogHeader>
                         <DialogTitle>
-                            {editingId ? "Edytuj kategorię" : "Dodaj kategorię"}
+                            {editingId ? t("adminBlogCategories.dialog.edit") : t("adminBlogCategories.dialog.add")}
                         </DialogTitle>
                         <DialogDescription>
-                            {editingId ? "Zaktualizuj dane kategorii" : "Utwórz nową kategorię dla wpisów blogowych"}
+                            {editingId ? t("adminBlogCategories.dialog.editDescription") : t("adminBlogCategories.dialog.addDescription")}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div className="space-y-2">
-                            <Label htmlFor="slug">Slug *</Label>
+                            <Label htmlFor="slug">{t("adminBlogCategories.dialog.slug")} *</Label>
                             <Input
                                 id="slug"
                                 value={categorySlug}
                                 onChange={(e) => setCategorySlug(e.target.value)}
-                                placeholder="np. technologia"
+                                placeholder={t("adminBlogCategories.dialog.slugPlaceholder")}
                                 disabled={isProcessing}
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="nameEn">Nazwa (English) *</Label>
+                            <Label htmlFor="nameEn">{t("adminBlogCategories.dialog.nameEn")} *</Label>
                             <Input
                                 id="nameEn"
                                 value={categoryNameEn}
                                 onChange={(e) => setCategoryNameEn(e.target.value)}
-                                placeholder="np. Technology"
+                                placeholder={t("adminBlogCategories.dialog.nameEnPlaceholder")}
                                 disabled={isProcessing}
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="namePl">Nazwa (Polski) *</Label>
+                            <Label htmlFor="namePl">{t("adminBlogCategories.dialog.namePl")} *</Label>
                             <Input
                                 id="namePl"
                                 value={categoryNamePl}
                                 onChange={(e) => setCategoryNamePl(e.target.value)}
-                                placeholder="np. Technologia"
+                                placeholder={t("adminBlogCategories.dialog.namePlPlaceholder")}
                                 disabled={isProcessing}
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="color">Kolor</Label>
+                            <Label htmlFor="color">{t("adminBlogCategories.dialog.color")}</Label>
                             <div className="flex gap-2">
                                 <Input
                                     id="color"
@@ -370,16 +371,16 @@ export default function CategoriesPage() {
                             onClick={() => setDialogOpen(false)}
                             disabled={isProcessing}
                         >
-                            Anuluj
+                            {t("adminBlogCategories.dialog.cancel")}
                         </Button>
                         <Button onClick={handleSave} disabled={isProcessing}>
                             {isProcessing ? (
                                 <>
                                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                    Zapisywanie...
+                                    {t("adminBlogCategories.dialog.saving")}
                                 </>
                             ) : (
-                                editingId ? "Zapisz" : "Dodaj"
+                                editingId ? t("adminBlogCategories.dialog.save") : t("adminBlogCategories.dialog.add")
                             )}
                         </Button>
                     </DialogFooter>
@@ -390,13 +391,13 @@ export default function CategoriesPage() {
             <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Czy na pewno chcesz usunąć tę kategorię?</AlertDialogTitle>
+                        <AlertDialogTitle>{t("adminBlogCategories.deleteDialog.title")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            Ta operacja jest nieodwracalna. Kategoria zostanie trwale usunięta z bazy danych.
+                            {t("adminBlogCategories.deleteDialog.description")}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel disabled={isProcessing}>Anuluj</AlertDialogCancel>
+                        <AlertDialogCancel disabled={isProcessing}>{t("adminBlogCategories.deleteDialog.cancel")}</AlertDialogCancel>
                         <AlertDialogAction
                             onClick={handleDelete}
                             disabled={isProcessing}
@@ -405,10 +406,10 @@ export default function CategoriesPage() {
                             {isProcessing ? (
                                 <>
                                     <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                    Usuwanie...
+                                    {t("adminBlogCategories.deleteDialog.deleting")}
                                 </>
                             ) : (
-                                "Usuń"
+                                t("adminBlogCategories.deleteDialog.confirm")
                             )}
                         </AlertDialogAction>
                     </AlertDialogFooter>

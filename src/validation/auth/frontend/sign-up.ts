@@ -28,18 +28,8 @@ export function createSignUpSchema(t: TranslateFn) {
 }
 
 /**
- * Sign-up schema with default English messages (for type inference)
+ * Sign-up schema with default messages (for type inference)
  */
-export const signUpSchema = createSignUpSchema((key) => {
-    const messages: Record<string, string> = {
-        "validation.name.min": "Name must be at least 2 characters",
-        "validation.name.max": "Name must be at most 100 characters",
-        "validation.email.invalid": "Invalid email address",
-        "validation.password.min": "Password must be at least 8 characters",
-        "validation.password.max": "Password must be at most 128 characters",
-        "validation.confirmPassword.mismatch": "Passwords don't match",
-    };
-    return messages[key] ?? key;
-});
+export const signUpSchema = createSignUpSchema((key) => key);
 
 export type SignUpInput = z.infer<typeof signUpSchema>;

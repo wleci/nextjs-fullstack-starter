@@ -14,13 +14,8 @@ export function createForgotPasswordSchema(t: TranslateFn) {
 }
 
 /**
- * Forgot password schema with default English messages (for type inference)
+ * Forgot password schema (for type inference)
  */
-export const forgotPasswordSchema = createForgotPasswordSchema((key) => {
-    const messages: Record<string, string> = {
-        "validation.email.invalid": "Invalid email address",
-    };
-    return messages[key] ?? key;
-});
+export const forgotPasswordSchema = createForgotPasswordSchema((key) => key);
 
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;

@@ -6,24 +6,36 @@ import Link from "next/link";
 interface MostViewedPostsProps {
     locale: string;
     limit?: number;
+    translations?: {
+        title: string;
+        description: string;
+        views: string;
+    };
 }
 
-export async function MostViewedPosts({ locale, limit = 5 }: MostViewedPostsProps) {
+export async function MostViewedPosts({ locale, limit = 5, translations }: MostViewedPostsProps) {
     const posts = await getMostViewedPosts(locale, limit);
 
     if (posts.length === 0) {
         return null;
     }
 
+    // Default translations if not provided
+    const t = translations ?? {
+        title: "Most Viewed Posts",
+        description: `Top ${limit} most popular blog posts`,
+        views: "views",
+    };
+
     return (
         <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                     <TrendingUp className="h-5 w-5" />
-                    Most Viewed Posts
+                    {t.title}
                 </CardTitle>
                 <CardDescription>
-                    Top {limit} most popular blog posts
+                    {t.description}
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -42,7 +54,7 @@ export async function MostViewedPosts({ locale, limit = 5 }: MostViewedPostsProp
                             </p>
                             <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
                                 <Eye className="h-3.5 w-3.5" />
-                                <span>{post.views.toLocaleString(locale)} views</span>
+                                <span>{post.views.toLocaleString(locale)} {t.views}</span>
                             </div>
                         </div>
                     </Link>

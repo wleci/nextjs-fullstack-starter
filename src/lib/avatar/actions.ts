@@ -76,23 +76,23 @@ export async function uploadAvatar(formData: FormData): Promise<UploadResult> {
         const session = await auth.api.getSession({ headers: headersList });
 
         if (!session?.user?.id) {
-            return { success: false, error: "Unauthorized" };
+            return { success: false, error: "avatar.error.unauthorized" };
         }
 
         const file = formData.get("avatar") as File | null;
 
         if (!file) {
-            return { success: false, error: "No file provided" };
+            return { success: false, error: "avatar.error.noFile" };
         }
 
         // Validate file type
         if (!AVATAR_CONFIG.allowedTypes.includes(file.type as AllowedImageType)) {
-            return { success: false, error: "Invalid file type. Allowed: JPG, PNG, WebP, GIF" };
+            return { success: false, error: "avatar.error.invalidType" };
         }
 
         // Validate file size
         if (file.size > AVATAR_CONFIG.maxSize) {
-            return { success: false, error: "File too large. Maximum size: 2MB" };
+            return { success: false, error: "avatar.error.fileTooLarge" };
         }
 
         // Ensure avatars directory exists
@@ -125,7 +125,7 @@ export async function uploadAvatar(formData: FormData): Promise<UploadResult> {
         return { success: true, url: imageUrl };
     } catch (error) {
         console.error("Avatar upload error:", error);
-        return { success: false, error: "Failed to upload avatar" };
+        return { success: false, error: "avatar.error.uploadFailed" };
     }
 }
 
@@ -139,7 +139,7 @@ export async function deleteAvatar(): Promise<UploadResult> {
         const session = await auth.api.getSession({ headers: headersList });
 
         if (!session?.user?.id) {
-            return { success: false, error: "Unauthorized" };
+            return { success: false, error: "avatar.error.unauthorized" };
         }
 
         // Get current user
@@ -158,6 +158,6 @@ export async function deleteAvatar(): Promise<UploadResult> {
         return { success: true };
     } catch (error) {
         console.error("Avatar delete error:", error);
-        return { success: false, error: "Failed to delete avatar" };
+        return { success: false, error: "avatar.error.deleteFailed" };
     }
 }

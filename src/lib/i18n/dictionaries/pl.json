@@ -176,7 +176,9 @@
                 "maxSize": "JPG, PNG, WebP lub GIF (max 2MB)",
                 "uploading": "Przesyłanie...",
                 "success": "Avatar zaktualizowany",
-                "error": "Nie udało się przesłać avatara"
+                "error": "Nie udało się przesłać avatara",
+                "invalidFileType": "Nieprawidłowy typ pliku",
+                "fileTooLarge": "Plik jest za duży (max 2MB)"
             },
             "info": {
                 "title": "Dane osobowe",
@@ -265,6 +267,14 @@
         "confirmPassword": {
             "mismatch": "Hasła nie są zgodne"
         },
+        "image": {
+            "invalid": "Nieprawidłowy URL obrazu"
+        },
+        "twoFactor": {
+            "codeLength": "Kod musi mieć 6 cyfr",
+            "codeDigits": "Kod może zawierać tylko cyfry",
+            "backupCodeRequired": "Kod zapasowy jest wymagany"
+        },
         "username": {
             "min": "Nazwa użytkownika musi mieć co najmniej 3 znaki",
             "max": "Nazwa użytkownika może mieć maksymalnie 30 znaków",
@@ -337,13 +347,58 @@
             "button": "Wypisz się",
             "successTitle": "Wypisano",
             "successDescription": "Zostałeś pomyślnie wypisany z naszego newslettera."
+        },
+        "error": {
+            "subjectContentRequired": "Temat i treść są wymagane",
+            "noSubscribers": "Brak subskrybentów",
+            "sendFailed": "Błąd wysyłania newslettera"
         }
     },
     "admin": {
         "title": "Panel admina",
         "description": "Zarządzaj aplikacją",
+        "management": "Zarządzanie",
+        "administration": "Administracja",
+        "role": "Admin",
         "dashboard": {
-            "title": "Panel"
+            "title": "Panel",
+            "description": "Monitoruj i zarządzaj aplikacją"
+        },
+        "features": {
+            "emailSystem": "System Email",
+            "emailSystemDesc": "Szablony email i powiadomienia",
+            "newsletter": "Newsletter",
+            "newsletterDesc": "Zarządzanie newsletterem",
+            "blog": "Blog",
+            "blogDesc": "Wpisy i treści bloga"
+        },
+        "stats": {
+            "totalUsers": "Użytkownicy",
+            "registeredUsers": "Zarejestrowani użytkownicy",
+            "systemStatus": "Status Systemu",
+            "online": "Online",
+            "allSystemsOperational": "Wszystkie systemy działają",
+            "database": "Baza danych",
+            "connectedAndReady": "Połączona i gotowa",
+            "performance": "Wydajność",
+            "optimal": "Optymalna",
+            "responseTime": "Czas odpowiedzi < 100ms"
+        },
+        "featureStatus": {
+            "title": "Status Funkcji",
+            "description": "Aktualny status funkcji aplikacji",
+            "enabled": "Włączona",
+            "disabled": "Wyłączona"
+        },
+        "quickActions": {
+            "title": "Szybkie Akcje",
+            "description": "Typowe zadania administracyjne",
+            "manageUsers": "Zarządzaj Użytkownikami",
+            "manageUsersDesc": "Przeglądaj i edytuj konta użytkowników",
+            "testEmail": "Testuj Email",
+            "testEmailDesc": "Wysyłaj testowe emaile",
+            "manageBlog": "Zarządzaj Blogiem",
+            "manageBlogDesc": "Twórz i edytuj wpisy"
         },
         "analytics": {
             "title": "Analityka"
@@ -457,7 +512,15 @@
             "categoryColor": "Kolor",
             "addCategory": "Dodaj kategorię",
             "importSuccess": "Wpis zaimportowany pomyślnie",
-            "importError": "Nie udało się zaimportować wpisu"
+            "importError": "Nie udało się zaimportować wpisu",
+            "editPost": "Edytuj wpis",
+            "editPostDescription": "Edytuj istniejący wpis używając edytora wizualnego lub JSON",
+            "createPostDescription": "Utwórz nowy wpis używając edytora wizualnego lub importuj JSON",
+            "updatePost": "Zaktualizuj wpis",
+            "updateFromJson": "Zaktualizuj z JSON",
+            "error": {
+                "invalidJson": "Nieprawidłowy format JSON. Sprawdź składnię."
+            }
         },
         "newsletter": {
             "title": "Newsletter"
@@ -475,6 +538,7 @@
     "blog": {
         "title": "Blog",
         "description": "Najnowsze artykuły i poradniki",
+        "subtitle": "Odkryj najnowsze wpisy, poradniki i inspiracje",
         "search": "Szukaj artykułów...",
         "allCategories": "Wszystkie kategorie",
         "featured": "Wyróżnione",
@@ -497,6 +561,239 @@
         "sortBy": "Sortuj",
         "newest": "Najnowsze",
         "oldest": "Najstarsze",
-        "clearFilters": "Wyczyść filtry"
+        "clearFilters": "Wyczyść filtry",
+        "categories": "Kategorie",
+        "activeFilters": "Aktywne filtry",
+        "mostViewed": {
+            "title": "Najpopularniejsze wpisy",
+            "description": "Top {{limit}} najpopularniejszych wpisów",
+            "views": "wyświetleń"
+        },
+        "error": {
+            "invalidCategories": "Nieprawidłowe kategorie. Utwórz najpierw te kategorie w zakładce Kategorie",
+            "postNotFound": "Wpis nie został znaleziony"
+        }
+    },
+    "features": {
+        "toggle": {
+            "success": "Funkcja zaktualizowana pomyślnie",
+            "error": "Nie udało się zaktualizować funkcji"
+        }
+    },
+    "database": {
+        "export": {
+            "error": "Nie udało się wyeksportować bazy danych"
+        },
+        "import": {
+            "success": "Baza danych została pomyślnie zaimportowana",
+            "error": "Nie udało się zaimportować bazy danych",
+            "failed": "Import nie powiódł się",
+            "invalidJson": "Nieprawidłowy format JSON",
+            "invalidStructure": "Nieprawidłowa struktura pliku eksportu",
+            "validFile": "Plik jest prawidłowy i gotowy do importu",
+            "validationError": "Nie udało się zwalidować pliku"
+        },
+        "stats": {
+            "error": "Nie udało się pobrać statystyk bazy danych"
+        }
+    },
+    "avatar": {
+        "error": {
+            "unauthorized": "Brak autoryzacji",
+            "noFile": "Nie podano pliku",
+            "invalidType": "Nieprawidłowy typ pliku. Dozwolone: JPG, PNG, WebP, GIF",
+            "fileTooLarge": "Plik jest za duży. Maksymalny rozmiar: 2MB",
+            "uploadFailed": "Nie udało się przesłać avatara",
+            "deleteFailed": "Nie udało się usunąć avatara"
+        }
+    },
+    "editor": {
+        "placeholder": "Zacznij pisać...",
+        "linkTitle": "Dodaj link",
+        "linkDescription": "Wpisz URL linku",
+        "linkUrl": "URL",
+        "imageTitle": "Dodaj obrazek",
+        "imageDescription": "Wpisz URL obrazka",
+        "imageUrl": "URL",
+        "imageAlt": "Alt text (opcjonalnie)",
+        "imageAltPlaceholder": "Opis obrazka",
+        "cancel": "Anuluj",
+        "add": "Dodaj"
+    },
+    "auth": {
+        "error": {
+            "unauthorized": "Brak autoryzacji",
+            "userNotFound": "Użytkownik nie znaleziony",
+            "emailAlreadyVerified": "Email już zweryfikowany",
+            "noDataToUpdate": "Brak danych do aktualizacji",
+            "emailSendFailed": "Błąd wysyłania emaila",
+            "passwordSetFailed": "Błąd ustawiania hasła",
+            "sendFailed": "Błąd wysyłania",
+            "passwordChangeFailed": "Błąd zmiany hasła"
+        },
+        "email": {
+            "resetPassword": "Reset hasła",
+            "verifyEmail": "Zweryfikuj swój email",
+            "resetPasswordSent": "Email resetowania hasła wysłany do",
+            "verificationSent": "Email weryfikacyjny wysłany do",
+            "passwordChanged": "Hasło zmienione dla"
+        }
+    },
+    "email": {
+        "error": {
+            "sendFailed": "Błąd wysyłania emaila"
+        }
+    },
+    "adminUsers": {
+        "sendResetPassword": "Wyślij reset hasła",
+        "sendVerification": "Wyślij weryfikację",
+        "setPassword": "Ustaw hasło",
+        "passwordDialog": {
+            "title": "Ustaw nowe hasło",
+            "description": "Ustaw nowe hasło dla użytkownika",
+            "newPassword": "Nowe hasło",
+            "placeholder": "Minimum 8 znaków",
+            "cancel": "Anuluj",
+            "confirm": "Ustaw hasło"
+        }
+    },
+    "adminFeatures": {
+        "title": "Zarządzanie funkcjami",
+        "description": "Włączaj lub wyłączaj funkcje systemu w czasie rzeczywistym",
+        "availableFeatures": "Dostępne funkcje",
+        "changesImmediate": "Zmiany są natychmiastowe i wpływają na wszystkich użytkowników",
+        "noFeatures": "Brak dostępnych funkcji",
+        "lastUpdated": "Ostatnia zmiana",
+        "info": {
+            "title": "Informacje",
+            "immediate": "Zmiany są natychmiastowe i nie wymagają restartu aplikacji",
+            "registration": "Wyłączenie rejestracji ukryje formularz rejestracji dla nowych użytkowników",
+            "sessions": "Istniejące sesje użytkowników nie są przerywane przy wyłączaniu funkcji",
+            "logging": "Wszystkie zmiany są logowane z informacją kto i kiedy je wykonał"
+        },
+        "features": {
+            "registration": {
+                "title": "Rejestracja użytkowników",
+                "description": "Pozwala nowym użytkownikom na tworzenie kont w systemie"
+            },
+            "passwordReset": {
+                "title": "Reset hasła",
+                "description": "Umożliwia użytkownikom resetowanie hasła przez email"
+            },
+            "socialLogin": {
+                "title": "Logowanie społecznościowe",
+                "description": "Logowanie przez Google, Discord i inne platformy"
+            }
+        },
+        "error": {
+            "loadFailed": "Nie udało się załadować funkcji",
+            "updateFailed": "Nie udało się zaktualizować funkcji"
+        }
+    },
+    "adminDatabase": {
+        "title": "Zarządzanie bazą danych",
+        "description": "Eksportuj i importuj całą bazę danych w formacie JSON",
+        "stats": {
+            "title": "Statystyki bazy danych",
+            "description": "Aktualna liczba rekordów w poszczególnych tabelach",
+            "showStats": "Pokaż statystyki",
+            "loading": "Ładowanie...",
+            "users": "Użytkownicy",
+            "sessions": "Sesje",
+            "accounts": "Konta",
+            "posts": "Posty",
+            "categories": "Kategorie",
+            "verifications": "Weryfikacje",
+            "twoFactor": "2FA"
+        },
+        "export": {
+            "title": "Eksport bazy danych",
+            "description": "Pobierz całą bazę danych jako plik JSON",
+            "button": "Eksportuj bazę danych",
+            "exporting": "Eksportowanie...",
+            "success": "Baza danych została pomyślnie wyeksportowana"
+        },
+        "import": {
+            "title": "Import bazy danych",
+            "description": "Wczytaj bazę danych z pliku JSON",
+            "fileContent": "Zawartość pliku:",
+            "importAdd": "Importuj (dodaj do istniejących)",
+            "importClear": "Importuj (wyczyść bazę)",
+            "importing": "Importowanie...",
+            "readFailed": "Nie udało się odczytać pliku"
+        },
+        "clearDialog": {
+            "title": "Czy na pewno chcesz wyczyść bazę danych?",
+            "description": "Ta operacja usunie wszystkie istniejące dane przed importem nowych. Tej operacji nie można cofnąć. Upewnij się, że masz kopię zapasową.",
+            "cancel": "Anuluj",
+            "confirm": "Tak, wyczyść i importuj"
+        },
+        "error": {
+            "statsFailed": "Nie udało się pobrać statystyk"
+        }
+    },
+    "adminBlogSettings": {
+        "title": "Ustawienia bloga",
+        "description": "Konfiguruj wyświetlanie bloga",
+        "general": "Ogólne ustawienia",
+        "enableBlog": "Włącz blog",
+        "enableBlogHint": "Gdy wyłączone, blog nie będzie dostępny dla użytkowników",
+        "postsPerPage": "Liczba wpisów na stronę",
+        "postsPerPageHint": "Domyślnie: 12 wpisów",
+        "showFeatured": "Wyświetlaj wyróżnione wpisy",
+        "showFeaturedHint": "Wyróżnione wpisy będą pokazywane na górze listy",
+        "saveSettings": "Zapisz ustawienia",
+        "saving": "Zapisywanie...",
+        "saveSuccess": "Zapisano pomyślnie",
+        "saveFailed": "Nie udało się zapisać ustawień"
+    },
+    "adminBlogCategories": {
+        "title": "Kategorie bloga",
+        "description": "Zarządzaj kategoriami wpisów",
+        "addCategory": "Dodaj kategorię",
+        "availableCategories": "Dostępne kategorie",
+        "noCategories": "Brak kategorii",
+        "noCategoriesHint": "Dodaj pierwszą kategorię używając przycisku powyżej",
+        "table": {
+            "id": "ID",
+            "slug": "Slug",
+            "translations": "Tłumaczenia",
+            "color": "Kolor",
+            "actions": "Akcje"
+        },
+        "dialog": {
+            "add": "Dodaj kategorię",
+            "edit": "Edytuj kategorię",
+            "addDescription": "Utwórz nową kategorię dla wpisów blogowych",
+            "editDescription": "Zaktualizuj dane kategorii",
+            "slug": "Slug",
+            "slugPlaceholder": "np. technologia",
+            "nameEn": "Nazwa (English)",
+            "nameEnPlaceholder": "np. Technology",
+            "namePl": "Nazwa (Polski)",
+            "namePlPlaceholder": "np. Technologia",
+            "color": "Kolor",
+            "cancel": "Anuluj",
+            "save": "Zapisz",
+            "add": "Dodaj",
+            "saving": "Zapisywanie..."
+        },
+        "deleteDialog": {
+            "title": "Czy na pewno chcesz usunąć tę kategorię?",
+            "description": "Ta operacja jest nieodwracalna. Kategoria zostanie trwale usunięta z bazy danych.",
+            "cancel": "Anuluj",
+            "confirm": "Usuń",
+            "deleting": "Usuwanie..."
+        },
+        "error": {
+            "fetchFailed": "Nie udało się pobrać kategorii",
+            "fillAllFields": "Wypełnij wszystkie pola",
+            "saveFailed": "Nie udało się zapisać kategorii",
+            "deleteFailed": "Nie udało się usunąć kategorii"
+        }
+    },
+    "adminBlogPosts": {
+        "editJson": "Edytuj JSON",
+        "cancel": "Anuluj"
     }
 }

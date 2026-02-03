@@ -23,15 +23,8 @@ export function createResetPasswordSchema(t: TranslateFn) {
 }
 
 /**
- * Reset password schema with default English messages (for type inference)
+ * Reset password schema (for type inference)
  */
-export const resetPasswordSchema = createResetPasswordSchema((key) => {
-    const messages: Record<string, string> = {
-        "validation.password.min": "Password must be at least 8 characters",
-        "validation.password.max": "Password must be at most 128 characters",
-        "validation.confirmPassword.mismatch": "Passwords don't match",
-    };
-    return messages[key] ?? key;
-});
+export const resetPasswordSchema = createResetPasswordSchema((key) => key);
 
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

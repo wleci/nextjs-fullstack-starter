@@ -20,6 +20,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useTranslation } from "@/lib/i18n";
 
 export default function DatabaseManagementPage() {
     const [stats, setStats] = useState<Record<string, number> | null>(null);
@@ -28,6 +29,7 @@ export default function DatabaseManagementPage() {
     const [showClearDialog, setShowClearDialog] = useState(false);
     const [importFile, setImportFile] = useState<File | null>(null);
     const [importStats, setImportStats] = useState<Record<string, number> | null>(null);
+    const { t } = useTranslation();
 
     const loadStats = async () => {
         try {
@@ -62,7 +64,7 @@ export default function DatabaseManagementPage() {
 
             setMessage({
                 type: "success",
-                text: "Baza danych została pomyślnie wyeksportowana",
+                text: t("adminDatabase.export.success"),
             });
         } catch (error) {
             setMessage({
@@ -103,7 +105,7 @@ export default function DatabaseManagementPage() {
         } catch (error) {
             setMessage({
                 type: "error",
-                text: "Nie udało się odczytać pliku",
+                text: t("adminDatabase.import.readFailed"),
             });
             setImportFile(null);
         } finally {
@@ -144,9 +146,9 @@ export default function DatabaseManagementPage() {
     return (
         <div className="container mx-auto p-6 max-w-4xl">
             <div className="mb-8">
-                <h1 className="text-3xl font-bold mb-2">Zarządzanie bazą danych</h1>
+                <h1 className="text-3xl font-bold mb-2">{t("adminDatabase.title")}</h1>
                 <p className="text-muted-foreground">
-                    Eksportuj i importuj całą bazę danych w formacie JSON
+                    {t("adminDatabase.description")}
                 </p>
             </div>
 
@@ -171,46 +173,46 @@ export default function DatabaseManagementPage() {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <Database className="w-5 h-5" />
-                            Statystyki bazy danych
+                            {t("adminDatabase.stats.title")}
                         </CardTitle>
                         <CardDescription>
-                            Aktualna liczba rekordów w poszczególnych tabelach
+                            {t("adminDatabase.stats.description")}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                         {!stats ? (
                             <Button onClick={loadStats} disabled={loading}>
-                                {loading ? "Ładowanie..." : "Pokaż statystyki"}
+                                {loading ? t("adminDatabase.stats.loading") : t("adminDatabase.stats.showStats")}
                             </Button>
                         ) : (
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 <div className="p-4 bg-muted rounded-lg">
                                     <div className="text-2xl font-bold">{stats.users}</div>
-                                    <div className="text-sm text-muted-foreground">Użytkownicy</div>
+                                    <div className="text-sm text-muted-foreground">{t("adminDatabase.stats.users")}</div>
                                 </div>
                                 <div className="p-4 bg-muted rounded-lg">
                                     <div className="text-2xl font-bold">{stats.sessions}</div>
-                                    <div className="text-sm text-muted-foreground">Sesje</div>
+                                    <div className="text-sm text-muted-foreground">{t("adminDatabase.stats.sessions")}</div>
                                 </div>
                                 <div className="p-4 bg-muted rounded-lg">
                                     <div className="text-2xl font-bold">{stats.accounts}</div>
-                                    <div className="text-sm text-muted-foreground">Konta</div>
+                                    <div className="text-sm text-muted-foreground">{t("adminDatabase.stats.accounts")}</div>
                                 </div>
                                 <div className="p-4 bg-muted rounded-lg">
                                     <div className="text-2xl font-bold">{stats.blogPosts}</div>
-                                    <div className="text-sm text-muted-foreground">Posty</div>
+                                    <div className="text-sm text-muted-foreground">{t("adminDatabase.stats.posts")}</div>
                                 </div>
                                 <div className="p-4 bg-muted rounded-lg">
                                     <div className="text-2xl font-bold">{stats.blogCategories}</div>
-                                    <div className="text-sm text-muted-foreground">Kategorie</div>
+                                    <div className="text-sm text-muted-foreground">{t("adminDatabase.stats.categories")}</div>
                                 </div>
                                 <div className="p-4 bg-muted rounded-lg">
                                     <div className="text-2xl font-bold">{stats.verifications}</div>
-                                    <div className="text-sm text-muted-foreground">Weryfikacje</div>
+                                    <div className="text-sm text-muted-foreground">{t("adminDatabase.stats.verifications")}</div>
                                 </div>
                                 <div className="p-4 bg-muted rounded-lg">
                                     <div className="text-2xl font-bold">{stats.twoFactors}</div>
-                                    <div className="text-sm text-muted-foreground">2FA</div>
+                                    <div className="text-sm text-muted-foreground">{t("adminDatabase.stats.twoFactor")}</div>
                                 </div>
                             </div>
                         )}
@@ -221,16 +223,16 @@ export default function DatabaseManagementPage() {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <Download className="w-5 h-5" />
-                            Eksport bazy danych
+                            {t("adminDatabase.export.title")}
                         </CardTitle>
                         <CardDescription>
-                            Pobierz całą bazę danych jako plik JSON
+                            {t("adminDatabase.export.description")}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                         <Button onClick={handleExport} disabled={loading}>
                             <Download className="w-4 h-4 mr-2" />
-                            {loading ? "Eksportowanie..." : "Eksportuj bazę danych"}
+                            {loading ? t("adminDatabase.export.exporting") : t("adminDatabase.export.button")}
                         </Button>
                     </CardContent>
                 </Card>
@@ -239,10 +241,10 @@ export default function DatabaseManagementPage() {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <Upload className="w-5 h-5" />
-                            Import bazy danych
+                            {t("adminDatabase.import.title")}
                         </CardTitle>
                         <CardDescription>
-                            Wczytaj bazę danych z pliku JSON
+                            {t("adminDatabase.import.description")}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
@@ -258,15 +260,15 @@ export default function DatabaseManagementPage() {
 
                         {importStats && (
                             <div className="p-4 bg-muted rounded-lg">
-                                <h4 className="font-semibold mb-2">Zawartość pliku:</h4>
+                                <h4 className="font-semibold mb-2">{t("adminDatabase.import.fileContent")}</h4>
                                 <div className="grid grid-cols-2 gap-2 text-sm">
-                                    <div>Użytkownicy: {importStats.users}</div>
-                                    <div>Sesje: {importStats.sessions}</div>
-                                    <div>Konta: {importStats.accounts}</div>
-                                    <div>Posty: {importStats.blogPosts}</div>
-                                    <div>Kategorie: {importStats.blogCategories}</div>
-                                    <div>Weryfikacje: {importStats.verifications}</div>
-                                    <div>2FA: {importStats.twoFactors}</div>
+                                    <div>{t("adminDatabase.stats.users")}: {importStats.users}</div>
+                                    <div>{t("adminDatabase.stats.sessions")}: {importStats.sessions}</div>
+                                    <div>{t("adminDatabase.stats.accounts")}: {importStats.accounts}</div>
+                                    <div>{t("adminDatabase.stats.posts")}: {importStats.blogPosts}</div>
+                                    <div>{t("adminDatabase.stats.categories")}: {importStats.blogCategories}</div>
+                                    <div>{t("adminDatabase.stats.verifications")}: {importStats.verifications}</div>
+                                    <div>{t("adminDatabase.stats.twoFactor")}: {importStats.twoFactors}</div>
                                 </div>
                             </div>
                         )}
@@ -278,7 +280,7 @@ export default function DatabaseManagementPage() {
                                     disabled={loading}
                                 >
                                     <Upload className="w-4 h-4 mr-2" />
-                                    {loading ? "Importowanie..." : "Importuj (dodaj do istniejących)"}
+                                    {loading ? t("adminDatabase.import.importing") : t("adminDatabase.import.importAdd")}
                                 </Button>
                                 <Button
                                     onClick={() => setShowClearDialog(true)}
@@ -286,7 +288,7 @@ export default function DatabaseManagementPage() {
                                     variant="destructive"
                                 >
                                     <AlertTriangle className="w-4 h-4 mr-2" />
-                                    Importuj (wyczyść bazę)
+                                    {t("adminDatabase.import.importClear")}
                                 </Button>
                             </div>
                         )}
@@ -297,19 +299,18 @@ export default function DatabaseManagementPage() {
             <AlertDialog open={showClearDialog} onOpenChange={setShowClearDialog}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>Czy na pewno chcesz wyczyścić bazę danych?</AlertDialogTitle>
+                        <AlertDialogTitle>{t("adminDatabase.clearDialog.title")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            Ta operacja usunie wszystkie istniejące dane przed importem nowych.
-                            Tej operacji nie można cofnąć. Upewnij się, że masz kopię zapasową.
+                            {t("adminDatabase.clearDialog.description")}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                        <AlertDialogCancel>Anuluj</AlertDialogCancel>
+                        <AlertDialogCancel>{t("adminDatabase.clearDialog.cancel")}</AlertDialogCancel>
                         <AlertDialogAction
                             onClick={() => handleImport(true)}
                             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                         >
-                            Tak, wyczyść i importuj
+                            {t("adminDatabase.clearDialog.confirm")}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>

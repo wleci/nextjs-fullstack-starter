@@ -1,39 +1,54 @@
 import { z } from "zod";
 
-/**
- * Enable 2FA - Frontend schema
- * Form validation with user-friendly messages
- */
-export const twoFactorEnableSchema = z.object({
-    password: z.string().min(1, "Password is required"),
-});
+/** Translation function type */
+type TranslateFn = (key: string) => string;
 
 /**
- * Verify TOTP - Frontend schema
- * Form validation with user-friendly messages
+ * Create 2FA enable schema with translated messages
  */
-export const twoFactorVerifySchema = z.object({
-    code: z
-        .string()
-        .length(6, "Code must be 6 digits")
-        .regex(/^\d+$/, "Code must contain only digits"),
-});
+export function createTwoFactorEnableSchema(t: TranslateFn) {
+    return z.object({
+        password: z.string().min(1, t("validation.password.required")),
+    });
+}
 
 /**
- * Disable 2FA - Frontend schema
- * Form validation with user-friendly messages
+ * Create 2FA verify schema with translated messages
  */
-export const twoFactorDisableSchema = z.object({
-    password: z.string().min(1, "Password is required"),
-});
+export function createTwoFactorVerifySchema(t: TranslateFn) {
+    return z.object({
+        code: z
+            .string()
+            .length(6, t("validation.twoFactor.codeLength"))
+            .regex(/^\d+$/, t("validation.twoFactor.codeDigits")),
+    });
+}
 
 /**
- * Verify backup code - Frontend schema
- * Form validation with user-friendly messages
+ * Create 2FA disable schema with translated messages
  */
-export const twoFactorBackupCodeSchema = z.object({
-    code: z.string().min(1, "Backup code is required"),
-});
+export function createTwoFactorDisableSchema(t: TranslateFn) {
+    return z.object({
+        password: z.string().min(1, t("validation.password.required")),
+    });
+}
+
+/**
+ * Create 2FA backup code schema with translated messages
+ */
+export function createTwoFactorBackupCodeSchema(t: TranslateFn) {
+    return z.object({
+        code: z.string().min(1, t("validation.twoFactor.backupCodeRequired")),
+    });
+}
+
+/**
+ * Default schemas (for type inference)
+ */
+export const twoFactorEnableSchema = createTwoFactorEnableSchema((key) => key);
+export const twoFactorVerifySchema = createTwoFactorVerifySchema((key) => key);
+export const twoFactorDisableSchema = createTwoFactorDisableSchema((key) => key);
+export const twoFactorBackupCodeSchema = createTwoFactorBackupCodeSchema((key) => key);
 
 export type TwoFactorEnableInput = z.infer<typeof twoFactorEnableSchema>;
 export type TwoFactorVerifyInput = z.infer<typeof twoFactorVerifySchema>;

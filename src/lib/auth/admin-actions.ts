@@ -16,7 +16,7 @@ import { nanoid } from "nanoid";
 async function requireAdmin() {
     const session = await auth.api.getSession({ headers: await headers() });
     if (!session || session.user.role !== "admin") {
-        throw new Error("Unauthorized");
+        throw new Error("auth.error.unauthorized");
     }
     return session;
 }
@@ -32,7 +32,7 @@ export async function updateUserAdmin(userId: string, data: { name?: string; ema
     if (data.email) updateData.email = data.email;
 
     if (Object.keys(updateData).length === 0) {
-        throw new Error("No data to update");
+        throw new Error("auth.error.noDataToUpdate");
     }
 
     await db.update(user).set(updateData).where(eq(user.id, userId));
@@ -53,7 +53,7 @@ export async function adminSendResetPassword(userId: string) {
         .limit(1);
 
     if (!targetUser) {
-        return { success: false, error: "Użytkownik nie znaleziony" };
+        return { success: false, error: "auth.error.userNotFound" };
     }
 
     try {
@@ -84,7 +84,7 @@ export async function adminSendResetPassword(userId: string) {
 
         await sendEmail({
             to: targetUser.email,
-            subject: "Reset hasła",
+            subject: "auth.email.resetPassword",
             html,
         });
 
@@ -93,7 +93,7 @@ export async function adminSendResetPassword(userId: string) {
         console.error("Failed to send reset password email:", error);
         return {
             success: false,
-            error: error instanceof Error ? error.message : "Błąd wysyłania emaila"
+            error: error instanceof Error ? error.message : "auth.error.emailSendFailed"
         };
     }
 }
@@ -111,11 +111,11 @@ export async function adminSendVerificationEmail(userId: string) {
         .limit(1);
 
     if (!targetUser) {
-        return { success: false, error: "Użytkownik nie znaleziony" };
+        return { success: false, error: "auth.error.userNotFound" };
     }
 
     if (targetUser.emailVerified) {
-        return { success: false, error: "Email już zweryfikowany" };
+        return { success: false, error: "auth.error.emailAlreadyVerified" };
     }
 
     try {
@@ -146,7 +146,7 @@ export async function adminSendVerificationEmail(userId: string) {
 
         await sendEmail({
             to: targetUser.email,
-            subject: "Zweryfikuj swój email",
+            subject: "auth.email.verifyEmail",
             html,
         });
 
@@ -155,7 +155,7 @@ export async function adminSendVerificationEmail(userId: string) {
         console.error("Failed to send verification email:", error);
         return {
             success: false,
-            error: error instanceof Error ? error.message : "Błąd wysyłania emaila"
+            error: error instanceof Error ? error.message : "auth.error.emailSendFailed"
         };
     }
 }
@@ -180,7 +180,7 @@ export async function adminSetUserPassword(userId: string, newPassword: string) 
         console.error("Failed to set user password:", error);
         return {
             success: false,
-            error: error instanceof Error ? error.message : "Błąd ustawiania hasła"
+            error: error instanceof Error ? error.message : "auth.error.passwordSetFailed"
         };
     }
 }

@@ -11,6 +11,7 @@ import {
     TwoFactor,
     LoginNotification
 } from "./templates";
+import { getT } from "@/lib/i18n/server";
 
 export type EmailTemplate = "welcome" | "verify" | "reset" | "2fa" | "login";
 
@@ -23,7 +24,8 @@ export async function sendTestEmail({ to, template }: SendTestEmailParams) {
     const session = await auth.api.getSession({ headers: await headers() });
 
     if (!session || session.user.role !== "admin") {
-        return { success: false, error: "Brak uprawnień" };
+        const t = await getT("en"); // Default to English for error messages
+        return { success: false, error: t("auth.error.unauthorized") };
     }
 
     try {
@@ -76,7 +78,7 @@ export async function sendTestEmail({ to, template }: SendTestEmailParams) {
         console.error("Failed to send test email:", error);
         return {
             success: false,
-            error: error instanceof Error ? error.message : "Błąd wysyłania emaila"
+            error: error instanceof Error ? error.message : "email.error.sendFailed"
         };
     }
 }

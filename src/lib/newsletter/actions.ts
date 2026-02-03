@@ -48,7 +48,7 @@ export async function sendNewsletter(subject: string, content: string) {
     await requireAdmin();
 
     if (!subject.trim() || !content.trim()) {
-        return { success: false, error: "Temat i treść są wymagane" };
+        return { success: false, error: "newsletter.error.subjectContentRequired" };
     }
 
     try {
@@ -69,7 +69,7 @@ export async function sendNewsletter(subject: string, content: string) {
             );
 
         if (subscribers.length === 0) {
-            return { success: false, error: "Brak subskrybentów" };
+            return { success: false, error: "newsletter.error.noSubscribers" };
         }
 
         let sent = 0;
@@ -111,7 +111,7 @@ export async function sendNewsletter(subject: string, content: string) {
         console.error("Failed to send newsletter:", error);
         return {
             success: false,
-            error: error instanceof Error ? error.message : "Błąd wysyłania newslettera",
+            error: error instanceof Error ? error.message : "newsletter.error.sendFailed",
         };
     }
 }
@@ -123,7 +123,7 @@ export async function sendTestNewsletter(subject: string, content: string) {
     const session = await requireAdmin();
 
     if (!subject.trim() || !content.trim()) {
-        return { success: false, error: "Temat i treść są wymagane" };
+        return { success: false, error: "newsletter.error.subjectContentRequired" };
     }
 
     try {
@@ -148,7 +148,7 @@ export async function sendTestNewsletter(subject: string, content: string) {
         console.error("Failed to send test newsletter:", error);
         return {
             success: false,
-            error: error instanceof Error ? error.message : "Błąd wysyłania",
+            error: error instanceof Error ? error.message : "newsletter.error.sendFailed",
         };
     }
 }

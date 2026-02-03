@@ -1,22 +1,32 @@
 import { z } from "zod";
 
+/** Translation function type */
+type TranslateFn = (key: string) => string;
+
 /**
- * Change password - Frontend schema
- * Form validation with confirmPassword and user-friendly messages
+ * Create change password schema with translated messages
+ * @param t - Translation function from useTranslation hook
  */
-export const changePasswordSchema = z
-    .object({
-        currentPassword: z.string().min(1, "Current password is required"),
-        newPassword: z
-            .string()
-            .min(8, "Password must be at least 8 characters")
-            .max(128, "Password must be at most 128 characters"),
-        confirmPassword: z.string(),
-        revokeOtherSessions: z.boolean().optional(),
-    })
-    .refine((data) => data.newPassword === data.confirmPassword, {
-        message: "Passwords don't match",
-        path: ["confirmPassword"],
-    });
+export function createChangePasswordSchema(t: TranslateFn) {
+    return z
+        .object({
+            currentPassword: z.string().min(1, t("validation.password.required")),
+            newPassword: z
+                .string()
+                .min(8, t("validation.password.min"))
+                .max(128, t("validation.password.max")),
+            confirmPassword: z.string(),
+            revokeOtherSessions: z.boolean().optional(),
+        })
+        .refine((data) => data.newPassword === data.confirmPassword, {
+            message: t("validation.confirmPassword.mismatch"),
+            path: ["confirmPassword"],
+        });
+}
+
+/**
+ * Change password schema (for type inference)
+ */
+export const changePasswordSchema = createChangePasswordSchema((key) => key);
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;

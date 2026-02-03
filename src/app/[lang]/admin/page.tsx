@@ -3,27 +3,35 @@ import { BarChart3, Users, Mail, FileText, Shield, Activity, Database, Zap } fro
 import { Badge } from "@/components/ui/badge";
 import { env } from "@/lib/env";
 import { MostViewedPosts } from "@/components/blog/most-viewed-posts";
+import { getT } from "@/lib/i18n/server";
 
-export default async function AdminDashboard() {
+interface Props {
+    params: Promise<{ lang: string }>;
+}
+
+export default async function AdminDashboard({ params }: Props) {
+    const { lang } = await params;
+    const t = await getT(lang);
+
     const features = [
-        { name: "Email System", enabled: env.NEXT_PUBLIC_ENABLE_EMAIL, icon: Mail, description: "Email templates and notifications" },
-        { name: "Newsletter", enabled: env.NEXT_PUBLIC_ENABLE_NEWSLETTER, icon: FileText, description: "Newsletter management" },
-        { name: "Blog", enabled: env.NEXT_PUBLIC_ENABLE_BLOG, icon: FileText, description: "Blog posts and content" },
+        { name: t("admin.features.emailSystem"), enabled: env.NEXT_PUBLIC_ENABLE_EMAIL, icon: Mail, description: t("admin.features.emailSystemDesc") },
+        { name: t("admin.features.newsletter"), enabled: env.NEXT_PUBLIC_ENABLE_NEWSLETTER, icon: FileText, description: t("admin.features.newsletterDesc") },
+        { name: t("admin.features.blog"), enabled: env.NEXT_PUBLIC_ENABLE_BLOG, icon: FileText, description: t("admin.features.blogDesc") },
     ];
 
     const stats = [
-        { title: "Total Users", value: "0", description: "Registered users", icon: Users, color: "text-blue-600" },
-        { title: "System Status", value: "Online", description: "All systems operational", icon: Activity, color: "text-green-600" },
-        { title: "Database", value: "SQLite", description: "Connected and ready", icon: Database, color: "text-purple-600" },
-        { title: "Performance", value: "Optimal", description: "Response time < 100ms", icon: Zap, color: "text-yellow-600" },
+        { title: t("admin.stats.totalUsers"), value: "0", description: t("admin.stats.registeredUsers"), icon: Users, color: "text-blue-600" },
+        { title: t("admin.stats.systemStatus"), value: t("admin.stats.online"), description: t("admin.stats.allSystemsOperational"), icon: Activity, color: "text-green-600" },
+        { title: t("admin.stats.database"), value: "SQLite", description: t("admin.stats.connectedAndReady"), icon: Database, color: "text-purple-600" },
+        { title: t("admin.stats.performance"), value: t("admin.stats.optimal"), description: t("admin.stats.responseTime"), icon: Zap, color: "text-yellow-600" },
     ];
 
     return (
         <div className="p-6 space-y-6">
             <div>
-                <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
+                <h1 className="text-3xl font-bold tracking-tight">{t("admin.dashboard.title")}</h1>
                 <p className="text-muted-foreground">
-                    Monitor and manage your application
+                    {t("admin.dashboard.description")}
                 </p>
             </div>
 
@@ -47,10 +55,10 @@ export default async function AdminDashboard() {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <Shield className="h-5 w-5" />
-                            Feature Status
+                            {t("admin.featureStatus.title")}
                         </CardTitle>
                         <CardDescription>
-                            Current status of application features
+                            {t("admin.featureStatus.description")}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
@@ -64,7 +72,7 @@ export default async function AdminDashboard() {
                                     </div>
                                 </div>
                                 <Badge variant={feature.enabled ? "default" : "secondary"}>
-                                    {feature.enabled ? "Enabled" : "Disabled"}
+                                    {feature.enabled ? t("admin.featureStatus.enabled") : t("admin.featureStatus.disabled")}
                                 </Badge>
                             </div>
                         ))}
@@ -75,10 +83,10 @@ export default async function AdminDashboard() {
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2">
                             <BarChart3 className="h-5 w-5" />
-                            Quick Actions
+                            {t("admin.quickActions.title")}
                         </CardTitle>
                         <CardDescription>
-                            Common administrative tasks
+                            {t("admin.quickActions.description")}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-3">
@@ -86,16 +94,16 @@ export default async function AdminDashboard() {
                             <button className="flex items-center gap-2 p-3 text-left border rounded-lg hover:bg-muted/50 transition-colors">
                                 <Users className="h-4 w-4" />
                                 <div>
-                                    <p className="font-medium">Manage Users</p>
-                                    <p className="text-sm text-muted-foreground">View and edit user accounts</p>
+                                    <p className="font-medium">{t("admin.quickActions.manageUsers")}</p>
+                                    <p className="text-sm text-muted-foreground">{t("admin.quickActions.manageUsersDesc")}</p>
                                 </div>
                             </button>
                             {env.NEXT_PUBLIC_ENABLE_EMAIL && (
                                 <button className="flex items-center gap-2 p-3 text-left border rounded-lg hover:bg-muted/50 transition-colors">
                                     <Mail className="h-4 w-4" />
                                     <div>
-                                        <p className="font-medium">Test Email</p>
-                                        <p className="text-sm text-muted-foreground">Send test emails</p>
+                                        <p className="font-medium">{t("admin.quickActions.testEmail")}</p>
+                                        <p className="text-sm text-muted-foreground">{t("admin.quickActions.testEmailDesc")}</p>
                                     </div>
                                 </button>
                             )}
@@ -103,8 +111,8 @@ export default async function AdminDashboard() {
                                 <button className="flex items-center gap-2 p-3 text-left border rounded-lg hover:bg-muted/50 transition-colors">
                                     <FileText className="h-4 w-4" />
                                     <div>
-                                        <p className="font-medium">Manage Blog</p>
-                                        <p className="text-sm text-muted-foreground">Create and edit posts</p>
+                                        <p className="font-medium">{t("admin.quickActions.manageBlog")}</p>
+                                        <p className="text-sm text-muted-foreground">{t("admin.quickActions.manageBlogDesc")}</p>
                                     </div>
                                 </button>
                             )}
@@ -115,7 +123,7 @@ export default async function AdminDashboard() {
 
             {/* Most Viewed Posts */}
             {env.NEXT_PUBLIC_ENABLE_BLOG && (
-                <MostViewedPosts locale="en" limit={5} />
+                <MostViewedPosts locale={lang} limit={5} />
             )}
         </div>
     );

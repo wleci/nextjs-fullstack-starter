@@ -87,14 +87,14 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <SidebarMenuButton size="lg" asChild tooltip="Admin Panel">
+                        <SidebarMenuButton size="lg" asChild tooltip={t("admin.title")}>
                             <Link href={`/${locale}/admin`}>
                                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                                     <Users className="size-4" />
                                 </div>
                                 <div className="flex flex-col gap-0.5 leading-none">
-                                    <span className="font-semibold">Admin Panel</span>
-                                    <span className="text-xs text-muted-foreground">Management</span>
+                                    <span className="font-semibold">{t("admin.title")}</span>
+                                    <span className="text-xs text-muted-foreground">{t("admin.management")}</span>
                                 </div>
                             </Link>
                         </SidebarMenuButton>
@@ -104,7 +104,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
 
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel className="text-xs uppercase tracking-wide">Administration</SidebarGroupLabel>
+                    <SidebarGroupLabel className="text-xs uppercase tracking-wide">{t("admin.administration")}</SidebarGroupLabel>
                     <SidebarGroupContent>
                         <SidebarMenu className="gap-0.5">
                             {/* Back to Dashboard Link */}
@@ -149,7 +149,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                                             {isAdmin && (
                                                 <Badge variant="default" className="h-5 px-1.5 text-[10px] font-semibold">
                                                     <Crown className="mr-0.5 h-3 w-3" />
-                                                    Admin
+                                                    {t("admin.role")}
                                                 </Badge>
                                             )}
                                         </div>
@@ -165,7 +165,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                                         {isAdmin && (
                                             <Badge variant="default" className="h-5 px-1.5 text-[10px] font-semibold">
                                                 <Crown className="mr-0.5 h-3 w-3" />
-                                                Admin
+                                                {t("admin.role")}
                                             </Badge>
                                         )}
                                     </div>

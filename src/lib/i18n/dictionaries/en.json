@@ -176,7 +176,9 @@
                 "maxSize": "JPG, PNG, WebP or GIF (max 2MB)",
                 "uploading": "Uploading...",
                 "success": "Avatar updated",
-                "error": "Failed to upload avatar"
+                "error": "Failed to upload avatar",
+                "invalidFileType": "Invalid file type",
+                "fileTooLarge": "File too large (max 2MB)"
             },
             "info": {
                 "title": "Personal Information",
@@ -265,6 +267,14 @@
         "confirmPassword": {
             "mismatch": "Passwords don't match"
         },
+        "image": {
+            "invalid": "Invalid image URL"
+        },
+        "twoFactor": {
+            "codeLength": "Code must be 6 digits",
+            "codeDigits": "Code must contain only digits",
+            "backupCodeRequired": "Backup code is required"
+        },
         "username": {
             "min": "Username must be at least 3 characters",
             "max": "Username must be at most 30 characters",
@@ -337,13 +347,58 @@
             "button": "Unsubscribe",
             "successTitle": "Unsubscribed",
             "successDescription": "You have been successfully unsubscribed from our newsletter."
+        },
+        "error": {
+            "subjectContentRequired": "Subject and content are required",
+            "noSubscribers": "No subscribers found",
+            "sendFailed": "Failed to send newsletter"
         }
     },
     "admin": {
         "title": "Admin Panel",
         "description": "Manage your application",
+        "management": "Management",
+        "administration": "Administration",
+        "role": "Admin",
         "dashboard": {
-            "title": "Dashboard"
+            "title": "Dashboard",
+            "description": "Monitor and manage your application"
+        },
+        "features": {
+            "emailSystem": "Email System",
+            "emailSystemDesc": "Email templates and notifications",
+            "newsletter": "Newsletter",
+            "newsletterDesc": "Newsletter management",
+            "blog": "Blog",
+            "blogDesc": "Blog posts and content"
+        },
+        "stats": {
+            "totalUsers": "Total Users",
+            "registeredUsers": "Registered users",
+            "systemStatus": "System Status",
+            "online": "Online",
+            "allSystemsOperational": "All systems operational",
+            "database": "Database",
+            "connectedAndReady": "Connected and ready",
+            "performance": "Performance",
+            "optimal": "Optimal",
+            "responseTime": "Response time < 100ms"
+        },
+        "featureStatus": {
+            "title": "Feature Status",
+            "description": "Current status of application features",
+            "enabled": "Enabled",
+            "disabled": "Disabled"
+        },
+        "quickActions": {
+            "title": "Quick Actions",
+            "description": "Common administrative tasks",
+            "manageUsers": "Manage Users",
+            "manageUsersDesc": "View and edit user accounts",
+            "testEmail": "Test Email",
+            "testEmailDesc": "Send test emails",
+            "manageBlog": "Manage Blog",
+            "manageBlogDesc": "Create and edit posts"
         },
         "analytics": {
             "title": "Analytics"
@@ -457,7 +512,15 @@
             "categoryColor": "Color",
             "addCategory": "Add category",
             "importSuccess": "Post imported successfully",
-            "importError": "Failed to import post"
+            "importError": "Failed to import post",
+            "editPost": "Edit Post",
+            "editPostDescription": "Edit existing post using visual editor or JSON",
+            "createPostDescription": "Create new post using visual editor or import JSON",
+            "updatePost": "Update Post",
+            "updateFromJson": "Update from JSON",
+            "error": {
+                "invalidJson": "Invalid JSON format. Check syntax."
+            }
         },
         "newsletter": {
             "title": "Newsletter"
@@ -475,6 +538,7 @@
     "blog": {
         "title": "Blog",
         "description": "Latest articles and tutorials",
+        "subtitle": "Discover the latest posts, tutorials and inspiration",
         "search": "Search articles...",
         "allCategories": "All categories",
         "featured": "Featured",
@@ -497,6 +561,239 @@
         "sortBy": "Sort by",
         "newest": "Newest",
         "oldest": "Oldest",
-        "clearFilters": "Clear filters"
+        "clearFilters": "Clear filters",
+        "categories": "Categories",
+        "activeFilters": "Active filters",
+        "mostViewed": {
+            "title": "Most Viewed Posts",
+            "description": "Top {{limit}} most popular blog posts",
+            "views": "views"
+        },
+        "error": {
+            "invalidCategories": "Invalid categories. Please create these categories first in the Categories tab",
+            "postNotFound": "Post not found"
+        }
+    },
+    "features": {
+        "toggle": {
+            "success": "Feature updated successfully",
+            "error": "Failed to update feature"
+        }
+    },
+    "database": {
+        "export": {
+            "error": "Failed to export database"
+        },
+        "import": {
+            "success": "Database imported successfully",
+            "error": "Failed to import database",
+            "failed": "Import failed",
+            "invalidJson": "Invalid JSON format",
+            "invalidStructure": "Invalid export file structure",
+            "validFile": "File is valid and ready to import",
+            "validationError": "Failed to validate file"
+        },
+        "stats": {
+            "error": "Failed to fetch database statistics"
+        }
+    },
+    "avatar": {
+        "error": {
+            "unauthorized": "Unauthorized",
+            "noFile": "No file provided",
+            "invalidType": "Invalid file type. Allowed: JPG, PNG, WebP, GIF",
+            "fileTooLarge": "File too large. Maximum size: 2MB",
+            "uploadFailed": "Failed to upload avatar",
+            "deleteFailed": "Failed to delete avatar"
+        }
+    },
+    "editor": {
+        "placeholder": "Start typing...",
+        "linkTitle": "Add link",
+        "linkDescription": "Enter link URL",
+        "linkUrl": "URL",
+        "imageTitle": "Add image",
+        "imageDescription": "Enter image URL",
+        "imageUrl": "URL",
+        "imageAlt": "Alt text (optional)",
+        "imageAltPlaceholder": "Image description",
+        "cancel": "Cancel",
+        "add": "Add"
+    },
+    "auth": {
+        "error": {
+            "unauthorized": "Unauthorized",
+            "userNotFound": "User not found",
+            "emailAlreadyVerified": "Email already verified",
+            "noDataToUpdate": "No data to update",
+            "emailSendFailed": "Failed to send email",
+            "passwordSetFailed": "Failed to set password",
+            "sendFailed": "Send failed",
+            "passwordChangeFailed": "Password change failed"
+        },
+        "email": {
+            "resetPassword": "Reset password",
+            "verifyEmail": "Verify your email",
+            "resetPasswordSent": "Password reset email sent to",
+            "verificationSent": "Verification email sent to",
+            "passwordChanged": "Password changed for"
+        }
+    },
+    "email": {
+        "error": {
+            "sendFailed": "Failed to send email"
+        }
+    },
+    "adminUsers": {
+        "sendResetPassword": "Send password reset",
+        "sendVerification": "Send verification",
+        "setPassword": "Set password",
+        "passwordDialog": {
+            "title": "Set new password",
+            "description": "Set new password for user",
+            "newPassword": "New password",
+            "placeholder": "Minimum 8 characters",
+            "cancel": "Cancel",
+            "confirm": "Set password"
+        }
+    },
+    "adminFeatures": {
+        "title": "Feature Management",
+        "description": "Enable or disable system features in real-time",
+        "availableFeatures": "Available features",
+        "changesImmediate": "Changes are immediate and affect all users",
+        "noFeatures": "No features available",
+        "lastUpdated": "Last updated",
+        "info": {
+            "title": "Information",
+            "immediate": "Changes are immediate and do not require application restart",
+            "registration": "Disabling registration will hide the registration form for new users",
+            "sessions": "Existing user sessions are not interrupted when disabling features",
+            "logging": "All changes are logged with information about who and when made them"
+        },
+        "features": {
+            "registration": {
+                "title": "User Registration",
+                "description": "Allows new users to create accounts in the system"
+            },
+            "passwordReset": {
+                "title": "Password Reset",
+                "description": "Enables users to reset password via email"
+            },
+            "socialLogin": {
+                "title": "Social Login",
+                "description": "Login via Google, Discord and other platforms"
+            }
+        },
+        "error": {
+            "loadFailed": "Failed to load features",
+            "updateFailed": "Failed to update feature"
+        }
+    },
+    "adminDatabase": {
+        "title": "Database Management",
+        "description": "Export and import entire database in JSON format",
+        "stats": {
+            "title": "Database Statistics",
+            "description": "Current number of records in each table",
+            "showStats": "Show statistics",
+            "loading": "Loading...",
+            "users": "Users",
+            "sessions": "Sessions",
+            "accounts": "Accounts",
+            "posts": "Posts",
+            "categories": "Categories",
+            "verifications": "Verifications",
+            "twoFactor": "2FA"
+        },
+        "export": {
+            "title": "Export Database",
+            "description": "Download entire database as JSON file",
+            "button": "Export database",
+            "exporting": "Exporting...",
+            "success": "Database exported successfully"
+        },
+        "import": {
+            "title": "Import Database",
+            "description": "Load database from JSON file",
+            "fileContent": "File contents:",
+            "importAdd": "Import (add to existing)",
+            "importClear": "Import (clear database)",
+            "importing": "Importing...",
+            "readFailed": "Failed to read file"
+        },
+        "clearDialog": {
+            "title": "Are you sure you want to clear the database?",
+            "description": "This operation will delete all existing data before importing new data. This operation cannot be undone. Make sure you have a backup.",
+            "cancel": "Cancel",
+            "confirm": "Yes, clear and import"
+        },
+        "error": {
+            "statsFailed": "Failed to fetch statistics"
+        }
+    },
+    "adminBlogSettings": {
+        "title": "Blog Settings",
+        "description": "Configure blog display",
+        "general": "General settings",
+        "enableBlog": "Enable blog",
+        "enableBlogHint": "When disabled, blog will not be available to users",
+        "postsPerPage": "Posts per page",
+        "postsPerPageHint": "Default: 12 posts",
+        "showFeatured": "Show featured posts",
+        "showFeaturedHint": "Featured posts will be shown at the top of the list",
+        "saveSettings": "Save settings",
+        "saving": "Saving...",
+        "saveSuccess": "Saved successfully",
+        "saveFailed": "Failed to save settings"
+    },
+    "adminBlogCategories": {
+        "title": "Blog Categories",
+        "description": "Manage post categories",
+        "addCategory": "Add category",
+        "availableCategories": "Available categories",
+        "noCategories": "No categories",
+        "noCategoriesHint": "Add your first category using the button above",
+        "table": {
+            "id": "ID",
+            "slug": "Slug",
+            "translations": "Translations",
+            "color": "Color",
+            "actions": "Actions"
+        },
+        "dialog": {
+            "add": "Add category",
+            "edit": "Edit category",
+            "addDescription": "Create new category for blog posts",
+            "editDescription": "Update category data",
+            "slug": "Slug",
+            "slugPlaceholder": "e.g. technology",
+            "nameEn": "Name (English)",
+            "nameEnPlaceholder": "e.g. Technology",
+            "namePl": "Name (Polish)",
+            "namePlPlaceholder": "e.g. Technologia",
+            "color": "Color",
+            "cancel": "Cancel",
+            "save": "Save",
+            "add": "Add",
+            "saving": "Saving..."
+        },
+        "deleteDialog": {
+            "title": "Are you sure you want to delete this category?",
+            "description": "This operation is irreversible. The category will be permanently deleted from the database.",
+            "cancel": "Cancel",
+            "confirm": "Delete",
+            "deleting": "Deleting..."
+        },
+        "error": {
+            "fetchFailed": "Failed to fetch categories",
+            "fillAllFields": "Fill in all fields",
+            "saveFailed": "Failed to save category",
+            "deleteFailed": "Failed to delete category"
+        }
+    },
+    "adminBlogPosts": {
+        "editJson": "Edit JSON",
+        "cancel": "Cancel"
     }
 }

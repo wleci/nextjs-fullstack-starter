@@ -83,6 +83,7 @@ export default async function BlogPage({ params, searchParams }: Props) {
     const translations = {
         title: t("blog.title"),
         description: t("blog.description"),
+        subtitle: t("blog.subtitle"),
         search: t("blog.search"),
         allCategories: t("blog.allCategories"),
         featured: t("blog.featured"),
@@ -102,6 +103,8 @@ export default async function BlogPage({ params, searchParams }: Props) {
         newest: t("blog.newest"),
         oldest: t("blog.oldest"),
         clearFilters: t("blog.clearFilters"),
+        categories: t("blog.categories"),
+        activeFilters: t("blog.activeFilters"),
     };
 
     return (

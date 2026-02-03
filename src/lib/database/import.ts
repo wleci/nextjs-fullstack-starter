@@ -87,7 +87,7 @@ export async function importDatabase(
 
         // Validate structure
         if (!validateDatabaseExport(data)) {
-            throw new Error("Nieprawidłowa struktura pliku eksportu");
+            throw new Error("database.import.invalidStructure");
         }
 
         // Clear existing data if requested
@@ -189,21 +189,21 @@ export async function importDatabase(
 
         return {
             success: true,
-            message: "Baza danych została pomyślnie zaimportowana",
+            message: "database.import.success",
             imported,
         };
     } catch (error) {
         console.error("Database import error:", error);
 
         if (error instanceof SyntaxError) {
-            throw new Error("Nieprawidłowy format JSON");
+            throw new Error("database.import.invalidJson");
         }
 
         if (error instanceof Error) {
-            throw new Error(`Import nie powiódł się: ${error.message}`);
+            throw new Error(`database.import.failed`);
         }
 
-        throw new Error("Nie udało się zaimportować bazy danych");
+        throw new Error("database.import.error");
     }
 }
 
@@ -219,7 +219,7 @@ export async function validateImportFile(
         if (!validateDatabaseExport(data)) {
             return {
                 valid: false,
-                message: "Nieprawidłowa struktura pliku eksportu",
+                message: "database.import.invalidStructure",
             };
         }
 
@@ -237,20 +237,20 @@ export async function validateImportFile(
 
         return {
             valid: true,
-            message: "Plik jest prawidłowy i gotowy do importu",
+            message: "database.import.validFile",
             stats,
         };
     } catch (error) {
         if (error instanceof SyntaxError) {
             return {
                 valid: false,
-                message: "Nieprawidłowy format JSON",
+                message: "database.import.invalidJson",
             };
         }
 
         return {
             valid: false,
-            message: "Nie udało się zwalidować pliku",
+            message: "database.import.validationError",
         };
     }
 }

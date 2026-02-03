@@ -16,14 +16,8 @@ export function createSignInEmailSchema(t: TranslateFn) {
 }
 
 /**
- * Sign-in with email schema with default English messages (for type inference)
+ * Sign-in with email schema (for type inference)
  */
-export const signInEmailSchema = createSignInEmailSchema((key) => {
-    const messages: Record<string, string> = {
-        "validation.email.invalid": "Invalid email address",
-        "validation.password.required": "Password is required",
-    };
-    return messages[key] ?? key;
-});
+export const signInEmailSchema = createSignInEmailSchema((key) => key);
 
 export type SignInEmailInput = z.infer<typeof signInEmailSchema>;

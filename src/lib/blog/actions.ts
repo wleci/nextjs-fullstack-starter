@@ -58,8 +58,7 @@ export async function upsertBlogPost(json: BlogPostJSON) {
                 const invalidCategories = translation.categories.filter(cat => !validSlugs.has(cat));
                 if (invalidCategories.length > 0) {
                     throw new Error(
-                        `Invalid categories: ${invalidCategories.join(", ")}. ` +
-                        `Please create these categories first in the Categories tab.`
+                        `blog.error.invalidCategories: ${invalidCategories.join(", ")}`
                     );
                 }
             }
@@ -121,7 +120,7 @@ export async function togglePostPublished(id: string) {
     await requireAdmin();
 
     const post = await db.select().from(blogPost).where(eq(blogPost.id, id)).get();
-    if (!post) throw new Error("Post not found");
+    if (!post) throw new Error("blog.error.postNotFound");
 
     const newPublished = !post.published;
     await db.update(blogPost).set({
@@ -140,7 +139,7 @@ export async function togglePostFeatured(id: string) {
     await requireAdmin();
 
     const post = await db.select().from(blogPost).where(eq(blogPost.id, id)).get();
-    if (!post) throw new Error("Post not found");
+    if (!post) throw new Error("blog.error.postNotFound");
 
     await db.update(blogPost).set({ featured: !post.featured }).where(eq(blogPost.id, id));
 

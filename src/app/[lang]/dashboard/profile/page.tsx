@@ -41,6 +41,8 @@ export default function ProfilePage() {
         uploading: t("dashboard.profile.avatar.uploading"),
         success: t("dashboard.profile.avatar.success"),
         error: t("dashboard.profile.avatar.error"),
+        invalidFileType: t("dashboard.profile.avatar.invalidFileType"),
+        fileTooLarge: t("dashboard.profile.avatar.fileTooLarge"),
     };
 
     const handleAvatarChange = (url: string | null) => {

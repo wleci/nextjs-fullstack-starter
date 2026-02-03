@@ -75,13 +75,13 @@ export async function toggleFeature(
 
         return {
             success: true,
-            message: `Feature ${key} ${enabled ? "enabled" : "disabled"}`,
+            message: `features.toggle.success`,
         };
     } catch (error) {
         console.error(`Error toggling feature ${key}:`, error);
         return {
             success: false,
-            message: "Failed to update feature",
+            message: "features.toggle.error",
         };
     }
 }

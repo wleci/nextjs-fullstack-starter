@@ -34,6 +34,8 @@ interface AvatarUploadProps {
         uploading: string;
         success: string;
         error: string;
+        invalidFileType: string;
+        fileTooLarge: string;
     };
 }
 
@@ -68,13 +70,13 @@ export function AvatarUpload({
 
         // Validate file type
         if (!AVATAR_CONFIG.allowedTypes.includes(file.type as typeof AVATAR_CONFIG.allowedTypes[number])) {
-            setError("Invalid file type");
+            setError(t.invalidFileType);
             return;
         }
 
         // Validate file size
         if (file.size > AVATAR_CONFIG.maxSize) {
-            setError("File too large (max 2MB)");
+            setError(t.fileTooLarge);
             return;
         }
 

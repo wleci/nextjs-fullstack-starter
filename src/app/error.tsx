@@ -1,26 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { RefreshCw, Home, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { COOKIE_NAME, defaultLocale, isValidLocale } from "@/lib/i18n";
-
-const translations = {
-    en: {
-        title: "Something went wrong",
-        description: "An unexpected error occurred. Please try again or contact support if the problem persists.",
-        tryAgain: "Try again",
-        home: "Home",
-    },
-    pl: {
-        title: "Coś poszło nie tak",
-        description: "Wystąpił nieoczekiwany błąd. Spróbuj ponownie lub skontaktuj się z pomocą techniczną.",
-        tryAgain: "Spróbuj ponownie",
-        home: "Strona główna",
-    },
-};
+import { useLocale, useTranslation } from "@/lib/i18n";
 
 type Props = {
     error: Error & { digest?: string };
@@ -28,21 +13,12 @@ type Props = {
 };
 
 export default function Error({ error, reset }: Props) {
-    const [locale, setLocale] = useState(defaultLocale);
-
-    useEffect(() => {
-        const match = document.cookie.match(new RegExp(`${COOKIE_NAME}=([^;]+)`));
-        const cookieLocale = match ? match[1] : null;
-        if (cookieLocale && isValidLocale(cookieLocale)) {
-            setLocale(cookieLocale);
-        }
-    }, []);
+    const { locale } = useLocale();
+    const { t } = useTranslation();
 
     useEffect(() => {
         console.error(error);
     }, [error]);
-
-    const t = translations[locale as keyof typeof translations] || translations.en;
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-center px-6">
@@ -72,7 +48,7 @@ export default function Error({ error, reset }: Props) {
                     transition={{ delay: 0.2, duration: 0.4 }}
                     className="mt-2 text-3xl font-bold sm:text-4xl"
                 >
-                    {t.title}
+                    {t("errors.serverError")}
                 </motion.h1>
 
                 <motion.p
@@ -81,7 +57,7 @@ export default function Error({ error, reset }: Props) {
                     transition={{ delay: 0.3, duration: 0.4 }}
                     className="mt-4 max-w-md text-lg text-muted-foreground"
                 >
-                    {t.description}
+                    {t("errors.serverErrorDescription")}
                 </motion.p>
 
                 <motion.div
@@ -92,12 +68,12 @@ export default function Error({ error, reset }: Props) {
                 >
                     <Button variant="outline" onClick={reset}>
                         <RefreshCw className="mr-2 h-4 w-4" />
-                        {t.tryAgain}
+                        {t("common.tryAgain")}
                     </Button>
                     <Button asChild>
                         <Link href={`/${locale}`}>
                             <Home className="mr-2 h-4 w-4" />
-                            {t.home}
+                            {t("common.home")}
                         </Link>
                     </Button>
                 </motion.div>

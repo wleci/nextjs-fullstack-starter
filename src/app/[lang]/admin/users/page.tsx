@@ -173,9 +173,9 @@ export default function AdminUsersPage() {
         setIsProcessing(true);
         const result = await adminSendResetPassword(user.id);
         if (result.success) {
-            showResult(true, `Email resetowania hasła wysłany do ${user.email}`);
+            showResult(true, `${t("auth.email.resetPasswordSent")} ${user.email}`);
         } else {
-            showResult(false, result.error || "Błąd wysyłania");
+            showResult(false, result.error || t("auth.error.sendFailed"));
         }
         setIsProcessing(false);
     };
@@ -184,9 +184,9 @@ export default function AdminUsersPage() {
         setIsProcessing(true);
         const result = await adminSendVerificationEmail(user.id);
         if (result.success) {
-            showResult(true, `Email weryfikacyjny wysłany do ${user.email}`);
+            showResult(true, `${t("auth.email.verificationSent")} ${user.email}`);
         } else {
-            showResult(false, result.error || "Błąd wysyłania");
+            showResult(false, result.error || t("auth.error.sendFailed"));
         }
         setIsProcessing(false);
     };
@@ -197,10 +197,10 @@ export default function AdminUsersPage() {
         setIsProcessing(true);
         const result = await adminSetUserPassword(selectedUser.id, newPassword);
         if (result.success) {
-            showResult(true, `Hasło zmienione dla ${selectedUser.email}`);
+            showResult(true, `${t("auth.email.passwordChanged")} ${selectedUser.email}`);
             setPasswordDialogOpen(false);
         } else {
-            showResult(false, result.error || "Błąd zmiany hasła");
+            showResult(false, result.error || t("auth.error.passwordChangeFailed"));
         }
         setIsProcessing(false);
     };
@@ -440,17 +440,17 @@ export default function AdminUsersPage() {
                                                 <DropdownMenuSeparator />
                                                 <DropdownMenuItem onClick={() => handleSendResetPassword(user)}>
                                                     <Mail className="mr-2 h-4 w-4" />
-                                                    Wyślij reset hasła
+                                                    {t("adminUsers.sendResetPassword")}
                                                 </DropdownMenuItem>
                                                 {!user.emailVerified && (
                                                     <DropdownMenuItem onClick={() => handleSendVerificationEmail(user)}>
                                                         <Send className="mr-2 h-4 w-4" />
-                                                        Wyślij weryfikację
+                                                        {t("adminUsers.sendVerification")}
                                                     </DropdownMenuItem>
                                                 )}
                                                 <DropdownMenuItem onClick={() => openPasswordDialog(user)}>
                                                     <KeyRound className="mr-2 h-4 w-4" />
-                                                    Ustaw hasło
+                                                    {t("adminUsers.setPassword")}
                                                 </DropdownMenuItem>
                                                 <DropdownMenuSeparator />
                                                 {user.banned ? (
@@ -653,29 +653,29 @@ export default function AdminUsersPage() {
             <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>Ustaw nowe hasło</DialogTitle>
+                        <DialogTitle>{t("adminUsers.passwordDialog.title")}</DialogTitle>
                         <DialogDescription>
-                            Ustaw nowe hasło dla użytkownika {selectedUser?.name}
+                            {t("adminUsers.passwordDialog.description")} {selectedUser?.name}
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                         <div className="space-y-2">
-                            <Label>Nowe hasło</Label>
+                            <Label>{t("adminUsers.passwordDialog.newPassword")}</Label>
                             <Input
                                 type="password"
                                 value={newPassword}
                                 onChange={(e) => setNewPassword(e.target.value)}
-                                placeholder="Minimum 8 znaków"
+                                placeholder={t("adminUsers.passwordDialog.placeholder")}
                             />
                         </div>
                     </div>
                     <DialogFooter>
                         <Button variant="outline" onClick={() => setPasswordDialogOpen(false)}>
-                            Anuluj
+                            {t("adminUsers.passwordDialog.cancel")}
                         </Button>
                         <Button onClick={handleSetPassword} disabled={isProcessing || newPassword.length < 8}>
                             {isProcessing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                            Ustaw hasło
+                            {t("adminUsers.passwordDialog.confirm")}
                         </Button>
                     </DialogFooter>
                 </DialogContent>
@@ -684,8 +684,8 @@ export default function AdminUsersPage() {
             {/* Action Result Toast */}
             {actionResult && (
                 <div className={`fixed bottom-4 right-4 flex items-center gap-2 px-4 py-3 rounded-lg shadow-lg z-50 ${actionResult.success
-                        ? "bg-green-500 text-white"
-                        : "bg-red-500 text-white"
+                    ? "bg-green-500 text-white"
+                    : "bg-red-500 text-white"
                     }`}>
                     {actionResult.success ? (
                         <CheckCircle className="h-5 w-5" />

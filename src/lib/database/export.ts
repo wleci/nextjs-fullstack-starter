@@ -76,7 +76,7 @@ export async function exportDatabase(): Promise<DatabaseExport> {
         };
     } catch (error) {
         console.error("Database export error:", error);
-        throw new Error("Nie udało się wyeksportować bazy danych");
+        throw new Error("database.export.error");
     }
 }
 
@@ -125,6 +125,6 @@ export async function getDatabaseStats() {
         };
     } catch (error) {
         console.error("Database stats error:", error);
-        throw new Error("Nie udało się pobrać statystyk bazy danych");
+        throw new Error("database.stats.error");
     }
 }
